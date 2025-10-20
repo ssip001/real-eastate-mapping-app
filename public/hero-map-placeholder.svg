@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e5f3ef"/>
+      <stop offset="100%" stop-color="#dce7fa"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#g)"/>
+  <g opacity="0.35" stroke="#9fb6c8">
+    <circle cx="800" cy="450" r="140" fill="none"/>
+    <circle cx="800" cy="450" r="280" fill="none"/>
+    <circle cx="800" cy="450" r="420" fill="none"/>
+  </g>
+  <g fill="#8cd4bd">
+    <circle cx="1030" cy="520" r="8"/>
+    <circle cx="980" cy="610" r="6"/>
+    <circle cx="1150" cy="650" r="10"/>
+  </g>
+  <text x="40" y="860" font-size="24" fill="#6b7280" font-family="Inter, system-ui, sans-serif">Map screenshot placeholder — replace with /public/hero-map.jpg</text>
+</svg>
+
+

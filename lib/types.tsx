@@ -1,0 +1,1 @@
+export type TransactionObject = "All" | "Office" | "Residential" | "Logistics" | "Hotel" | "Retail" | "Other";

@@ -1,0 +1,178 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../node_modules/.prisma/client"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Property {
+  id          String   @id @default(cuid())
+  name        String
+  reitName    String
+  type        PropertyType
+  yearBuilt   Int
+  yearBuiltDate String?
+  nra         Float    // in tsubo
+  acquisitionPrice Float
+  acquisitionPricePerTsubo Float
+  appraisalValue Float
+  appraisalValuePerTsubo Float
+  noiYield    Float
+  
+  // Location data
+  location    Json     // Store complex location object as JSON
+  coordinates Json     // Store [lng, lat] array as JSON
+  
+  // Additional detail page fields
+  floors      String?
+  landArea    String?
+  gba         String?  // Gross Building Area
+  units       String?
+  occupancy   String?
+  nearestStation Json? // Store nearest station object as JSON
+  
+  // Financial details
+  yearAcquired String?
+  noiAtAcquisition Float?
+  appraisalDate String?
+  ltmNoi Float?
+  
+  // REIT details
+  reitWebsite String?
+  
+  // Timestamps
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relations
+  transactions Transaction[]
+  reit        Reit? @relation(fields: [reitId], references: [id])
+  reitId      String?
+  
+  @@map("properties")
+}
+
+model Reit {
+  id              String   @id @default(cuid())
+  jrnId           Int      @unique
+  tseId           String   @unique
+  name            String
+  type            REITType
+  ipoDate         String?
+  fiscalPeriod    String
+  creditRating    String?
+  marketCap       String
+  purchasePrice   String?
+  bookValue       String?
+  appraisalValue  String
+  appraisalVsBv   Float?
+  navRatio        Float
+  dividendYield   String
+  noiYield        String
+  numAssets       Int
+  buildingAge     Int?
+  occupancy       Float
+  
+  // Timestamps
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  // Relations
+  properties      Property[]
+  transactions    Transaction[]
+  
+  @@map("reits")
+}
+
+model Transaction {
+  id                    String   @id @default(cuid())
+  type                  TransactionObject
+  object                String
+  desc                  String
+  date                  String
+  imgUrl                String
+  doesLike              Boolean  @default(false)
+  
+  // Transaction specific details
+  transactionDate       String
+  prefecture            String
+  transactionValue      String
+  valuePerTsubo         String
+  appraisalNOIYield     String
+  
+  // Property details
+  propertyName          String
+  propertyNameJP        String?
+  yearBuilt             String
+  floors                String
+  landArea              String
+  gba                   String
+  nra                   String
+  units                 String
+  occupancy             String
+  location              Json     // Store location object as JSON
+  
+  // REIT details
+  reitName              String
+  reitTicker            String
+  yearAcquired          String
+  acquisitionValue      String
+  valuePerNRA           String
+  noiYield              String
+  noiAtAcquisition      String
+  latestAppraisalValue  String
+  appraisalValuePerNRA  String
+  appraisalDate         String
+  ltmNOI                String
+  
+  // News article content
+  newsArticle           Json     // Store news article object as JSON
+  
+  // Timestamps
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+  
+  // Relations
+  propertyId            String?
+  property              Property? @relation(fields: [propertyId], references: [id])
+  reitId                String?
+  reit                  Reit? @relation(fields: [reitId], references: [id])
+  
+  @@map("transactions")
+}
+
+enum PropertyType {
+  Office
+  Logistics
+  Retail
+  Residential
+  Hotel
+  Other
+}
+
+enum REITType {
+  Hotel
+  Office
+  Diversified
+  Residential
+  Logistics
+  Retail
+  Healthcare
+}
+
+enum TransactionObject {
+  All
+  Office
+  Residential
+  Logistics
+  Hotel
+  Retail
+  Other
+}
